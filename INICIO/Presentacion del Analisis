@@ -1,85 +1,119 @@
-#  PRESENTACION DEL ANALISIS 🎯📊🌍
+# Del dato crudo a una base lista para decidir
+### Proyecto de datos con Python y SQL sobre los Centros de Atención Turística (CAT) de la Ciudad de Buenos Aires
 
-# 🏙️ Turismo CABA: Prestigio Internacional vs. Demanda Operativa Real
-
-> Análisis de datos aplicado sobre más de 340.000 registros de atención turística en la Ciudad de Buenos Aires, con foco en Orden, limpieza de fuentes públicas y visualización para la toma de decisiones.
+Partí de registros públicos desordenados y armé un flujo completo: **limpieza con Python (Pandas)**, **modelado y consultas con SQL** y **visualización en tableros**. Este proyecto muestra cómo trabajo con datos reales, con errores e inconsistencias, hasta dejarlos listos para responder preguntas.
 
 ---
 
-## 📌 Resumen del proyecto
+## Qué demuestra este proyecto
 
-| | |
+| Habilidad | Cómo la apliqué |
 |---|---|
-| **Fuente** | Registros de los Centros de Atención Turística (CAT) de la Ciudad de Buenos Aires |
-| **Período analizado** | 2016-2019 (Módulo 1) · 2017-2018 (Módulo 3) |
-| **Herramientas** | Looker Studio, Excel, SQL, Python (Pandas), Power BI (DAX) |
-| **Enfoque** | Limpieza de datos, modelado relacional, ETL y visualización ejecutiva |
-
-> **Nota metodológica:** el proyecto trabaja con dos recortes de la base. El análisis descriptivo inicial (Módulo 1) utiliza 341.700 registros del período 2016-2019, mientras que el pipeline de limpieza (Módulo 3) procesa 174.812 encuestas de 2017-2018. Los resultados de la sección 1 corresponden a este último.
-
----
-
-## 🎯 1. Planteo del problema y métrica principal
-
-Buenos Aires fue distinguida internacionalmente por la revista *Wanderlust* por sus atributos culturales: tango, gastronomía y barrios. Sin embargo, los registros reales de los CAT revelan la dinámica operativa diaria del visitante.
-
-### 📊 Hallazgo final depurado: segmentación de la demanda
-
-Tras depurar la base de datos oficial (**174.812 registros / 360.209 pasajeros**), la demanda presencial se distribuye de la siguiente manera:
-
-| Segmento | % de consultas | Registros | % de pasajeros | Pasajeros |
-|---|---|---|---|---|
-| 🌍 **Turismo internacional** | **57,3%** | 100.103 | **60,2%** | 216.764 |
-| 🇦🇷 **Turismo nacional** | **41,8%** | 73.139 | **38,5%** | 138.829 |
-| ❓ **Sin dato / no especificado** | **0,9%** | — | — | — |
-
-El porcentaje de "Sin dato" se redujo al 0,9% gracias al pipeline de limpieza.
-
-### 💡 Conclusión clave
-
-La demanda operativa en los CAT está dominada por el turismo internacional de conectividad regional, con una fuerte presencia de turismo interno (4 de cada 10 visitantes). Esto exige un soporte de orientación predominantemente logístico, centrado en mapas y transporte.
+| **Python (Pandas)** | Limpié 174.812 registros y 20 columnas: seleccioné y renombré variables, unifiqué la procedencia, normalicé nombres con diccionarios de equivalencias y clasifiqué texto libre con `np.select` |
+| **SQL** | Armé un modelo relacional de 5 tablas y resolví consultas con `JOIN` de varios niveles, `GROUP BY`, `HAVING` y `CASE` |
+| **Calidad de datos** | Unifiqué casi 40 variantes del nombre de los CAT en 10 puntos, normalicé países escritos de distintas formas y completé barrios y comunas faltantes |
+| **Visualización** | Tablero interactivo en Looker Studio y gráficos de barras en Python; Power BI en planificación |
+| **Comunicación** | Cada módulo está documentado paso a paso, con sus capturas y comentarios |
 
 ---
 
-## 🧹 2. Limpieza de datos y diagnóstico de calidad (*Data Hygiene*)
+## Datos de partida
 
-El principal valor técnico del proyecto es la transformación de datos públicos desordenados e inestables en una base limpia y modelada para el análisis de negocio.
-
-- **Unificación de procedencia dispersa:** la procedencia del turista estaba fragmentada en tres campos distintos (`pais_residencia_si_extranjero`, `otro_pais_residencia_si_extranjero` y `provincia_residencia_si_argentino`). Se diseñó un algoritmo de consolidación jerárquica en Python que asigna el origen exacto y reduce los valores nulos al mínimo.
-- **Auditoría de inconsistencias territoriales (SQL):** se identificó que la *Comuna 4* registraba visitas y pasajeros pero no tenía ningún punto CAT físico en la tabla de infraestructura. La anomalía quedó documentada para el pipeline ETL.
-- **Depuración de duplicados sintácticos:** normalización de nombres de países duplicados por espacios o variantes de tipeo y denominación (ej. *Finlandia*, *Holanda* / *Países Bajos*).
+- **Fuente:** [Encuesta en los Centros de Atención Turística (CAT) 2017-2018, Gobierno de la Ciudad de Buenos Aires](https://data.buenosaires.gob.ar/sl/dataset/encuesta-centros-atencion-turistica-cat/resource/juqdkmgo-942-resource). Descargada el 18/09/2026.
+- **Licencia:** [COMPLETAR]
+- **Volumen:** 341.700 registros (2016-2019) en el primer análisis y 174.812 (2017-2018) en el pipeline de Python
+- **Herramientas:** Python, SQL, Looker Studio, Excel y Power BI
 
 ---
 
-## 🛠️ 3. Evolución del proyecto en 4 módulos técnicos
+## Los módulos
 
-### 🟢 Módulo 1: Análisis descriptivo inicial (Looker Studio + Excel)
+### 1. Primer análisis visual (Looker Studio y Excel)
+Exploré los 341.700 registros de 2016-2019 y armé un tablero interactivo para ver qué consultan los visitantes.
+[Ver tablero](https://datastudio.google.com/reporting/7210dc12-294b-4bff-aedd-70c684c9fb97) · [Publicación en LinkedIn](https://www.linkedin.com/posts/tomasggalvezvera_prestigio-internacional-vs-datos-reales-ugcPost-7482594738542632960-fFCJ/)
 
-- **Objetivo:** contrastar la hipótesis de posicionamiento internacional (*Wanderlust*) con la demanda operativa real 2016-2019 (341.700 registros).
-- **Entregable:** dashboard interactivo enfocado en la brecha entre consultas logísticas y culturales.
-- 🔗 [Ver dashboard interactivo](https://datastudio.google.com/reporting/7210dc12-294b-4bff-aedd-70c684c9fb97) · 🔗 [Publicación en LinkedIn](https://www.linkedin.com/posts/tomasggalvezvera_prestigio-internacional-vs-datos-reales-ugcPost-7482594738542632960-fFCJ/)
+### 2. Base de datos relacional y consultas (SQL) · en desarrollo
+Convertí la encuesta CAT 2017 (1.999 registros y 4.044 pasajeros) en un modelo de 5 tablas (`visitas`, `cat`, `barrios`, `comunas`, `paises`) y resolví consultas de complejidad creciente, desde un `SELECT` simple hasta clasificaciones con `CASE`:
 
-### 🔵 Módulo 2: Modelado relacional y consultas avanzadas (SQL) — *En desarrollo*
+- `JOIN` para relacionar puntos CAT, barrios, comunas y países de procedencia
+- `GROUP BY` con funciones de agregación (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`)
+- `HAVING` para filtrar países con más de 100 visitas
+- `CASE` para clasificar países según su volumen de visitas (baja, media y alta)
 
-- **Base de datos:** encuesta CAT 2017, trabajada de forma independiente para contrastar sus resultados con los de los Módulos 1 Y 3 (2016-2019).
-- **Objetivo:** estructurar datos planos en un modelo relacional de 5 tablas (`visitas`, `cat`, `barrios`, `comunas`, `paises`) y responder preguntas de negocio mediante consultas SQL de complejidad creciente.
-- **Habilidades demostradas y hallazgos:**
-  - `JOIN` multinivel para relacionar puntos CAT, barrios y comunas, y para vincular cada visita con su país de procedencia.
-  - Clasificación de países por volumen de visitas (`Baja`: menos de 20, `Media`: entre 20 y 50, `Alta`: más de 50) mediante `CASE`.
-  - `GROUP BY` y `HAVING` para filtrar los países con más de 100 visitas y rankear los puntos CAT por demanda: **CAT Florida** es el que más pasajeros concentra (1.812).
-  - Distinción entre *visitas* (consultas registradas) y *pasajeros* (personas que acompañan al turista en cada consulta), por lo que el total de pasajeros supera al de visitas.
-- 📄 **Trabajo práctico completo (con capturas del proceso):** [`SQL_Trabajo_Practico.docx`](./SQL_Trabajo_Practico.docx)
-- 📁 **Script con todas las consultas:** [`trabajo_practico_sql.sql`](./trabajo_practico_sql.sql)
+**Resultado:** CAT Florida es el punto con más actividad: 975 visitas y 1.812 pasajeros, casi la mitad de los registros de 2017. Argentina (747 visitas) y Brasil (390) son los países con más consultas.
 
-### 🟡 Módulo 3: Pipeline de limpieza y ETL (Python / Pandas) — *En desarrollo*
+```sql
+SELECT p.pais, COUNT(*) AS cantidad_visitas,
+  CASE
+    WHEN COUNT(*) < 20 THEN 'Baja'
+    WHEN COUNT(*) BETWEEN 20 AND 50 THEN 'Media'
+    ELSE 'Alta'
+  END AS categoria
+FROM visitas v
+JOIN paises p ON v.id_pais = p.id_pais
+GROUP BY p.pais
+ORDER BY cantidad_visitas DESC;
+```
 
-- **Objetivo:** procesamiento automatizado de 174.812 encuestas (2017-2018).
-- **Habilidades demostradas:**
-  - Tratamiento de nulos con reemplazos condicionales (`.replace()`, `.fillna()`, `.loc[]`).
-  - Creación de variables sintéticas de análisis (`tipo_visitante`: *Nacional* vs. *Internacional*).
-  - Exportación del dataset depurado `cat_buenos_aires_limpio.csv`.
-- 📁 [`/python/analisis_cat.py`](./python/)
+[Trabajo práctico con capturas](./SQL_Trabajo_Practico.docx) · [Script SQL completo](./trabajo_practico_sql.sql)
 
-### 🔴 Módulo 4: Visualización ejecutiva y DAX (Power BI) — *En desarrollo*
+### 3. Limpieza automatizada (Python y Pandas) · en desarrollo
+Un notebook que toma las 174.812 encuestas de 2017-2018 y las deja listas para analizar:
 
-- **Objetivo:** consolidación final mediante un modelo en estrella y métricas dinámicas en DAX, orientada a presentar resultados a stakeholders no técnicos.
+- Selecciona y renombra las variables de interés
+- Unifica en un solo campo la procedencia, que venía repartida en tres columnas
+- Reduce casi 40 variantes de nombre de CAT a 10 puntos (por ejemplo, `Florida2` y `Florida (Unauthenticated)` pasan a `Florida`)
+- Normaliza nombres de países con un diccionario de equivalencias (por ejemplo, *Holanda* y *Países Bajos*)
+- Convierte el texto libre de `motivo_consulta` en 9 categorías
+- Completa barrios y comunas faltantes a partir del punto CAT
+
+```python
+# País: primero el extranjero; si falta, "otro país"; si falta y hay provincia, Argentina
+df2['pais'] = df2['pais_extranjero'].fillna(df2['otro_pais_extranjero'])
+df2.loc[df2['pais'].isna() & df2['provincia_argentina'].notna(), 'pais'] = 'Argentina'
+
+# Motivo de consulta: texto libre a categorías
+col_motivo = df2['motivo_consulta'].astype(str).str.lower()
+condiciones = [
+    col_motivo.str.contains('mapa', na=False),
+    col_motivo.str.contains('orientacio|orientación', na=False),
+    col_motivo.str.contains('sube', na=False),
+    # ...
+]
+opciones = ['Mapas', 'Orientacion', 'Sube']  # ...
+df2['motivo_consulta'] = np.select(condiciones, opciones, default='Otro')
+```
+
+[Ver el código](./python/analisis_cat.py)
+
+### 4. Tablero ejecutivo (Power BI y DAX) · planificado
+Modelo en estrella y métricas en DAX para presentar resultados a personas sin formación técnica.
+
+---
+
+## Resultados con la base limpia
+
+Con los datos ya depurados, el 57,3 % de las consultas corresponde a visitantes residentes en el exterior y el 41,8 % a residentes en Argentina (el 0,9 % restante no tiene dato).
+
+El motivo de consulta, clasificado por palabras clave, muestra qué buscan quienes se acercan a un CAT:
+
+| Motivo | Consultas | % |
+|---|---|---|
+| Mapas | 106.798 | 61,1 % |
+| Orientación | 38.351 | 21,9 % |
+| Otro | 19.377 | 11,1 % |
+| Instalaciones | 5.299 | 3,0 % |
+| Sube | 4.287 | 2,5 % |
+| Parques, cultura, tango y alojamiento | 700 | 0,4 % |
+
+La mayor parte de la demanda es logística: mapas y orientación suman el 83 % de las consultas.
+
+---
+
+## Próximos pasos
+
+- Terminar el pipeline de Python y exportar la base depurada
+- Construir el tablero de Power BI
+- Unificar los recortes de datos de los distintos módulos en una sola base
+
+> Los módulos usan períodos distintos (2016-2019, 2017 y 2017-2018), por lo que sus cifras no se comparan entre sí. Los datos describen solo a quienes se acercaron a un CAT.

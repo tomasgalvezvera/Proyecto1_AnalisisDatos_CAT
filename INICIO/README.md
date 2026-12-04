@@ -22,7 +22,7 @@ Partí de registros públicos desordenados y armé un flujo completo: **limpieza
 
 | | |
 |---|---|
-| **Dataset** | [Encuesta en los Centros de Atención Turística (CAT)](https://data.buenosaires.gob.ar/sl/dataset/encuesta-centros-atencion-turistica-cat/resource/juqdkmgo-942-resource) |
+| **Dataset** | [Encuesta en los Centros de Atención Turística (CAT)](](https://data.buenosaires.gob.ar/dataset/encuesta-centros-atencion-turistica-cat)) |
 | **Responsable** | Ministerio de Desarrollo Económico · Ente de Turismo de la Ciudad de Buenos Aires · Dirección General Comunicación y Observatorio Turístico |
 | **Publicación** | 10/05/2021 (frecuencia de actualización: histórico) |
 | **Descarga** | 18/09/2026 |

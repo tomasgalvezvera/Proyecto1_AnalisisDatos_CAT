@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35875869/README.md)
+[README.md](https://github.com/user-attachments/files/35876370/README.md)
 # Del dato crudo a una base lista para decidir
 ### Proyecto de datos con Python y SQL sobre los Centros de Atención Turística (CAT) de la Ciudad de Buenos Aires
 
@@ -22,7 +22,7 @@ Partí de registros públicos desordenados y armé un flujo completo: **limpieza
 
 | | |
 |---|---|
-| **Dataset** | [Encuesta en los Centros de Atención Turística (CAT)](](https://data.buenosaires.gob.ar/dataset/encuesta-centros-atencion-turistica-cat)) |
+| **Dataset** | [Encuesta en los Centros de Atención Turística (CAT)](https://data.buenosaires.gob.ar/dataset/encuesta-centros-atencion-turistica-cat) |
 | **Responsable** | Ministerio de Desarrollo Económico · Ente de Turismo de la Ciudad de Buenos Aires · Dirección General Comunicación y Observatorio Turístico |
 | **Publicación** | 10/05/2021 (frecuencia de actualización: histórico) |
 | **Descarga** | 18/09/2026 |

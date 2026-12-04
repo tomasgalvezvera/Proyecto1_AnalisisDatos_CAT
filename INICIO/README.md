@@ -19,7 +19,7 @@ Partí de registros públicos desordenados y armé un flujo completo: **limpieza
 
 ## Datos de partida
 
-- **Fuente:** [Encuesta en los Centros de Atención Turística (CAT) 2017-2018, Gobierno de la Ciudad de Buenos Aires](https://data.buenosaires.gob.ar/sl/dataset/encuesta-centros-atencion-turistica-cat/resource/juqdkmgo-942-resource). Descargada el 18/09/2026.
+- **Fuente:** [Encuesta en los Centros de Atención Turística (CAT) 2017-2018, Gobierno de la Ciudad de Buenos Aires](https://data.buenosaires.gob.ar/dataset/encuesta-centros-atencion-turistica-cat). Descargada el 18/09/2026.
 - **Licencia:** [COMPLETAR]
 - **Volumen:** 341.700 registros (2016-2019) en el primer análisis y 174.812 (2017-2018) en el pipeline de Python
 - **Herramientas:** Python, SQL, Looker Studio, Excel y Power BI

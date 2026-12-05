@@ -1,5 +1,5 @@
 # Del dato crudo a una base lista para decidir
-### Proyecto de datos con Python y SQL sobre los Centros de Atención Turística (CAT) de la Ciudad de Buenos Aires
+### Proyecto de datos con Xlsx, Python y SQL sobre los Centros de Atención Turística (CAT) de la Ciudad de Buenos Aires
 
 Partí de registros públicos desordenados y armé un flujo completo: **limpieza con Python (Pandas)**, **modelado y consultas con SQL** y **visualización en tableros**. Este proyecto muestra cómo trabajo con datos reales, con errores e inconsistencias, hasta dejarlos listos para responder preguntas.
 

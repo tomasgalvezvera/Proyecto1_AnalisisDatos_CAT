@@ -111,7 +111,7 @@ df2.loc[df['motivo_consulta'].isna(), 'motivo_consulta'] = None  # los nulos ori
 
 Tablero interactivo sobre la base limpia del módulo 2, pensado para personas sin formación técnica: qué preguntan los turistas, de dónde vienen y dónde consultan, con filtros por fecha, punto de atención y origen.
 
-[Ver tablero](PEGAR_ENLACE_DEL_TABLERO)
+[Ver tablero](https://datastudio.google.com/s/mlNUSrBu0H0)
 
 ## Resultados con la base limpia
 

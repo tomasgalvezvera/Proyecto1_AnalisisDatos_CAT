@@ -4,9 +4,10 @@
    Motor:   MySQL (MySQL Workbench)
    Datos:   Encuesta en los Centros de Atención Turística (CAT), Gobierno de la
             Ciudad de Buenos Aires. Licencia CC BY 2.5 AR.
-   Alcance: encuesta CAT 2017 (1.999 registros de visitas y 4.044 pasajeros).
-            Es el módulo 2 del proyecto; los demás módulos usan otros períodos
-            (ver README), por lo que sus cifras no se comparan entre sí.
+   Alcance: muestra de la encuesta CAT 2017 (1.999 registros de visitas y 4.044
+            pasajeros). Es el módulo 1 del proyecto, para practicar modelado y
+            consultas. Las conclusiones generales salen de la base completa
+            (ver README).
 
    Objetivo
    Consultar, relacionar y analizar los Puntos CAT, su localización y las visitas
@@ -130,7 +131,7 @@ FROM visitas;
    ============================================================================= */
 
 -- 3.1 ¿Cuántos registros (visitas) tiene cada país?
--- Resultado de referencia (README): Argentina 747 visitas, Brasil 390.
+-- Resultado de referencia en esta muestra: Argentina 747 visitas, Brasil 390.
 SELECT p.pais, COUNT(*) AS cantidad_visitas
 FROM visitas v
 JOIN paises p ON v.id_pais = p.id_pais
@@ -152,7 +153,7 @@ GROUP BY p.pais
 ORDER BY promedio_pasajeros DESC;
 
 -- 3.4 Visitas en cada Punto CAT.
--- Resultado de referencia (README): Florida 975 visitas.
+-- Resultado de referencia en esta muestra: Florida 975 visitas.
 SELECT c.cat, COUNT(*) AS total_visitas
 FROM visitas v
 JOIN cat c ON v.id_cat = c.id_cat
@@ -167,7 +168,7 @@ GROUP BY c.cat
 ORDER BY total_pasajeros DESC;
 
 -- 3.6 ¿Qué Punto CAT recibió más pasajeros?
--- Resultado de referencia (README): Florida, con 1.812 pasajeros.
+-- Resultado de referencia en esta muestra: Florida, con 1.812 pasajeros.
 SELECT c.cat, SUM(v.pasajeros) AS total_pasajeros
 FROM visitas v
 JOIN cat c ON v.id_cat = c.id_cat

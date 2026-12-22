@@ -56,7 +56,7 @@ Convertí la encuesta CAT 2017 (1.999 registros y 4.044 pasajeros) en un modelo 
 
 En SQL trabajé con una muestra de 2017 (1.999 registros) para practicar el modelado y las consultas. Las conclusiones del proyecto salen de la base completa (módulos 2 y 3).
 
-**Qué aprendí:** una muestra chica puede dar una imagen distinta a la de la base completa. En esta, Florida reúne casi la mitad de los registros; en las 174.812 encuestas de 2017-2018 sigue primero, pero con el 24 %. Antes de sacar conclusiones, reviso de dónde salen los datos y cuánto representan.
+**Qué aprendí:** una muestra chica puede dar una imagen distinta a la de la base completa. En la muestra, el punto de atención de la calle Florida reúne casi la mitad de los registros; en las 174.812 encuestas de 2017-2018 sigue primero, pero con el 24 %. Antes de sacar conclusiones, reviso de dónde salen los datos y cuánto representan.
 
 ```sql
 SELECT p.pais, COUNT(*) AS cantidad_visitas,
